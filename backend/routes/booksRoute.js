@@ -5,10 +5,10 @@ import mongoose from "mongoose";
 const router = express.Router();
 
 // routes
-router.get("/",(req,res)=>{
-    console.log(req);
-    return res.status(234).send('welcome');
-});
+// router.get("/",(req,res)=>{
+//     console.log(req);
+//     return res.status(234).send('welcome again');
+// });
 
 /// route for save a book
 
@@ -34,7 +34,7 @@ const {title, author, publishYear} = req.body;
 
 //  to get all books 
 
-router.get("/books", async (req,res) => {
+router.get("/", async (req,res) => {
     try {
 
         const books = await Book.find({})
@@ -44,7 +44,7 @@ router.get("/books", async (req,res) => {
         });
 
     } catch (error) {
-       console.log(err.message);
+       console.log(error.message);
        res.status(500).send({message:error.message}) 
     }
 })
@@ -61,7 +61,7 @@ router.get("/:id", async (req,res) => {
         return res.status(200).json(books);
 
     } catch (error) {
-       console.log(err.message);
+       console.log(error.message);
        res.status(500).send({message:error.message}) 
     }
 })

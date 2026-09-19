@@ -9,12 +9,13 @@ const app = express();
 dotenv.config({path:"./config/config.env"});
 
 app.use(express.json());
+app.use(cors());
 
-app.use(cors({
-    origin:'http:/localhost:5173',
-    methods:['GET','PUT','DELETE','POST'],
-    allowedHeaders:['Content-Type']
-}))
+// app.use(cors({
+//     origin:'http:/localhost:5173',
+//     methods:['GET','PUT','DELETE','POST'],
+//     allowedHeaders:['Content-Type']
+// }))
 // routes
 app.use("/books",router)
 
