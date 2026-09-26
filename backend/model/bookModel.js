@@ -1,23 +1,23 @@
 import mongoose from "mongoose";
-import { timeStamp } from "node:console";
+
 
 
 const bookSchema = mongoose.Schema({
     title:{
         type:String,
-        require:true
+        required:true
     },
     author:{
         type:String,
-        require:true
+        required:true
     },
     publishYear:{
         type:String,
-        require:true
+        required:true
     },
 },
  {
-        timeStamp : true
+        timestamps : true 
     }
 );
 

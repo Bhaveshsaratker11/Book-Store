@@ -18,6 +18,7 @@ const ShowBook = () => {
     setLoading(true);
     axios.get(`http://localhost:5555/books/${id}`)
     .then((response)=>{
+      setBook(response.data);
       setLoading(false);
     })
     .catch((error)=>{
