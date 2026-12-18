@@ -1,1 +1,26 @@
 @import "tailwindcss";
+
+/* ---------- Animations (the only custom CSS in the project) ---------- */
+
+/* fade in while sliding up a little */
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* books on the shelf rise up from the bottom */
+@keyframes rise {
+  from { transform: translateY(100%); }
+  to   { transform: none; }
+}
+
+/* modal pops open */
+@keyframes pop {
+  from { opacity: 0; transform: scale(0.9); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* "backwards" = stay hidden during the delay, but don't block hover effects afterwards */
+.fade-in { animation: fade-in 0.5s ease-out backwards; }
+.rise    { animation: rise 0.8s ease-out backwards; }
+.pop     { animation: pop 0.25s ease-out; }

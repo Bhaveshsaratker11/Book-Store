@@ -1,11 +1,8 @@
-import React from 'react'
-
+// a ring that spins while data is loading
 const Spinner = () => {
   return (
-    <div className='animate-ping w-16 h-16 m-8 rounded-full bg-sky-600'>
-      
-    </div>
-  )
-}
+    <div className='animate-spin w-10 h-10 m-4 rounded-full border-4 border-emerald-200 border-t-emerald-800'></div>
+  );
+};
 
-export default Spinner
+export default Spinner;

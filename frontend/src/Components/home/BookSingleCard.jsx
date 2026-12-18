@@ -1,47 +1,46 @@
 import { Link } from 'react-router-dom';
-import { PiBookOpenTextLight } from 'react-icons/pi';
-import { BiUserCircle, BiShow } from 'react-icons/bi';
+import { useState } from 'react';
+import { BiShow } from 'react-icons/bi';
 import { AiOutlineEdit } from 'react-icons/ai';
 import { BsInfoCircle } from 'react-icons/bs';
 import { MdOutlineDelete } from 'react-icons/md';
-import { useState } from 'react';
 import BookModal from './BookModal';
 
-const BookSingleCard = ({ book }) => {
+// cover colours, each book gets one based on the length of its title
+const colors = ['bg-emerald-800', 'bg-red-800', 'bg-sky-900', 'bg-amber-600', 'bg-purple-900'];
+
+const BookSingleCard = ({ book, index }) => {
   const [showModal, setShowModal] = useState(false);
+  const color = colors[book.title.length % colors.length];
 
   return (
-    <div className='border-2 border-gray-500 rounded-lg px-4 py-2 m-4 relative hover:shadow-xl'>
-      <h2 className='absolute top-1 right-2 px-4 py-1 bg-red-300 rounded-lg'>
-        {book.publishYear}
-      </h2>
-      <h4 className='my-2 text-gray-500'>{book._id}</h4>
-      <div className='flex justify-start items-center gap-x-2'>
-        <PiBookOpenTextLight className='text-red-300 text-2xl' />
-        <h2 className='my-1'>{book.title}</h2>
+    // each card fades in a little after the previous one
+    <div className='fade-in' style={{ animationDelay: `${Math.min(index, 10) * 60}ms` }}>
+      {/* the book cover: left border = the spine, lifts up on hover */}
+      <div
+        className={`${color} text-white h-56 p-4 rounded-r-lg border-l-8 border-black/30 shadow-md flex flex-col justify-between transition duration-300 hover:-translate-y-2 hover:shadow-xl`}
+      >
+        <div>
+          <h2 className='font-serif text-xl font-bold'>{book.title}</h2>
+          <p className='text-sm opacity-80 mt-1'>{book.author}</p>
+        </div>
+        <p className='text-sm opacity-70'>{book.publishYear}</p>
       </div>
-      <div className='flex justify-start items-center gap-x-2'>
-        <BiUserCircle className='text-red-300 text-2xl' />
-        <h2 className='my-1'>{book.author}</h2>
-      </div>
-      <div className='flex justify-between items-center gap-x-2 mt-4 p-4'>
-        <BiShow
-          className='text-3xl text-blue-800 hover:text-black cursor-pointer'
-          onClick={() => setShowModal(true)}
-        />
+
+      <div className='flex justify-between items-center mt-3 px-2'>
+        <BiShow className='text-2xl text-sky-800 cursor-pointer hover:scale-125 transition' onClick={() => setShowModal(true)} />
         <Link to={`/books/details/${book._id}`}>
-          <BsInfoCircle className='text-2xl text-green-800 hover:text-black' />
+          <BsInfoCircle className='text-xl text-green-800 hover:scale-125 transition' />
         </Link>
         <Link to={`/books/edit/${book._id}`}>
-          <AiOutlineEdit className='text-2xl text-yellow-600 hover:text-black' />
+          <AiOutlineEdit className='text-xl text-yellow-600 hover:scale-125 transition' />
         </Link>
         <Link to={`/books/delete/${book._id}`}>
-          <MdOutlineDelete className='text-2xl text-red-600 hover:text-black' />
+          <MdOutlineDelete className='text-xl text-red-600 hover:scale-125 transition' />
         </Link>
       </div>
-      {showModal && (
-        <BookModal book={book} onClose={() => setShowModal(false)} />
-      )}
+
+      {showModal && <BookModal book={book} onClose={() => setShowModal(false)} />}
     </div>
   );
 };

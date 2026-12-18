@@ -3,6 +3,8 @@ import dotenv from "dotenv"
 import mongoose from "mongoose";
 import {} from "./model/bookModel.js"
 import router, {} from "./routes/booksRoute.js"
+import authRouter from "./routes/authRoute.js"
+import { protect } from "./middleware/auth.js"
 import cors from "cors"
 
 const app = express();
@@ -17,7 +19,9 @@ app.use(cors());
 //     allowedHeaders:['Content-Type']
 // }))
 // routes
-app.use("/books",router)
+app.use("/auth", authRouter)
+// book routes now require a logged-in user
+app.use("/books", protect, router)
 
 
 app.listen(process.env.PORT , ()=>{

@@ -1,70 +1,70 @@
+import { useState } from 'react';
 import axios from 'axios';
-import React from 'react'
-import { useState } from 'react'
+import { useNavigate } from 'react-router-dom';
 import Backbutton from '../Components/Backbutton';
 import Spinner from '../Components/Spinner';
-import { useNavigate } from 'react-router-dom';
+import { authHeader } from '../auth';
 
-
-
+const inputClass = 'border border-stone-300 rounded px-3 py-2 w-full focus:outline-none focus:ring-2 focus:ring-emerald-600';
 
 const CreateBook = () => {
-  const [title, setTilte] = useState('');
+  const [title, setTitle] = useState('');
   const [author, setAuthor] = useState('');
   const [publishYear, setPublishYear] = useState('');
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
   const navigate = useNavigate();
+
   const handleSaveBook = () => {
-    const data = {
-      title,
-      author,
-      publishYear
-    };
-    setLoading(true)
-    axios.post('http://localhost:5555/books', data)
+    if (!title || !author || !publishYear) {
+      setError('Please fill all fields');
+      return;
+    }
+
+    setLoading(true);
+    setError('');
+
+    axios
+      .post('http://localhost:5555/books', { title, author, publishYear }, authHeader())
       .then(() => {
         setLoading(false);
         navigate('/');
       })
-      .catch((error) => {
-        alert("an error occurs please check console")
-        console.log(error)
-      })
-  }
+      .catch((err) => {
+        console.log(err);
+        setError('Could not save the book, please try again');
+        setLoading(false);
+      });
+  };
+
   return (
-    <div className='p-4'>
+    <div>
       <Backbutton />
-      <h1 className='text-3xl my-4'> Create Book</h1>
-      {loading ? <Spinner /> : ''}
-      <div className='flex flex-col border-2 border-sky-400 rounded-xl w-[600px] p-4 mx-auto'>
-        <div className='my-4'>
-          <label className='text-xl mr-4 text-gray-500'>Title</label>
-          <input
-            type='text'
-            value={title}
-            onChange={(e) => setTilte(e.target.value)}
-            className='border-2 border-gray-500 px-4 py-2 w-full' />
+      <h1 className='font-serif text-4xl font-bold my-4'>Create Book</h1>
+      {loading && <Spinner />}
+
+      <div className='bg-white rounded-xl shadow max-w-xl p-6 space-y-4 pop'>
+        {error && <p className='bg-red-100 text-red-800 px-3 py-2 rounded'>{error}</p>}
+
+        <div>
+          <label className='block mb-1 font-medium'>Title</label>
+          <input type='text' value={title} onChange={(e) => setTitle(e.target.value)} className={inputClass} />
         </div>
-        <div className='my-4'>
-          <label className='text-xl mr-4 text-gray-500'>Author</label>
-          <input
-            type='text'
-            value={author}
-            onChange={(e) => setAuthor(e.target.value)}
-            className='border-2 border-gray-500 px-4 py-2 w-full' />
+        <div>
+          <label className='block mb-1 font-medium'>Author</label>
+          <input type='text' value={author} onChange={(e) => setAuthor(e.target.value)} className={inputClass} />
         </div>
-        <div className='my-4'>
-          <label className='text-xl mr-4 text-gray-500'>publish  Year</label>
-          <input
-            type='text'
-            value={publishYear}
-            onChange={(e) => setPublishYear(e.target.value)}
-            className='border-2 border-gray-500 px-4 py-2 w-full' />
+        <div>
+          <label className='block mb-1 font-medium'>Publish Year</label>
+          <input type='text' value={publishYear} onChange={(e) => setPublishYear(e.target.value)} className={inputClass} />
         </div>
-        <button className='p-2 bg-sky-300 m-8' onClick={handleSaveBook}>save</button>
+
+        <button className='bg-emerald-800 text-white px-6 py-2 rounded hover:bg-emerald-900 transition active:scale-95' onClick={handleSaveBook}>
+          Save
+        </button>
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default CreateBook
+export default CreateBook;

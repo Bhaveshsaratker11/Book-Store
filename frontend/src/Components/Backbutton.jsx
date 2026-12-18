@@ -1,15 +1,12 @@
-import React from 'react';
-import {BsArrowLeft} from 'react-icons/bs'
+import { BsArrowLeft } from 'react-icons/bs';
 import { Link } from 'react-router-dom';
 
-const Backbutton = ({destination = '/'}) => {
+const Backbutton = ({ destination = '/' }) => {
   return (
-    <div className='flex'>
-      <Link to = {destination} className='bg-sky-800 text-white px-4 py-1 rounded-lg w-fit'>
-      <BsArrowLeft className='text-2xl'/>
-      </Link>
-    </div>
-  )
-}
+    <Link to={destination} className='inline-flex items-center gap-2 text-emerald-900 hover:underline'>
+      <BsArrowLeft /> Back
+    </Link>
+  );
+};
 
-export default Backbutton
+export default Backbutton;
